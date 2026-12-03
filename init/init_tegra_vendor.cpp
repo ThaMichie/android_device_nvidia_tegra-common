@@ -30,7 +30,7 @@ void tegra_init::detect_model_boardinfo()
 {
     std::string temp;
     uint32_t board_id = -1, sku = -1;
-    std::string boardinfo = property_get("ro.lineage.tegraid");
+    std::string boardinfo = property_get("ro.vendor.lineage.tegra.id");
 
     if (boardinfo.empty())
         return;

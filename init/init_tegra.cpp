@@ -328,7 +328,7 @@ tegra_init::tegra_init(std::vector<devices> devicelist) : tegra_devices(deviceli
 
     if (detect_model()) {
         LOG(ERROR) << "tegra_init: found model " << chosen_device->name;
-        property_set("ro.lineage.tegraid", std::to_string(chosen_device->board_id) + ":" +
+        property_set("ro.vendor.lineage.tegra.id", std::to_string(chosen_device->board_id) + ":" +
             std::to_string(chosen_device->sku));
     } else {
         LOG(ERROR) << "tegra_init: could not detect model, aborting";
