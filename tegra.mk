@@ -228,9 +228,13 @@ PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
 endif
 
-# Virtualization (AVF)
+# Virtualization (AVF). It needs KVM: a device whose kernel cannot offer it (no
+# /dev/kvm) sets TARGET_TEGRA_AVF := false, so it does not declare the feature.
+TARGET_TEGRA_AVF ?= true
+ifeq ($(TARGET_TEGRA_AVF),true)
 ifeq ($(shell expr $(TARGET_TEGRA_MAN_LVL) \>= 202404), 1)
 $(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
+endif
 endif
 
 # Wifi
