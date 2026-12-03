@@ -145,9 +145,14 @@ PRODUCT_PACKAGES += \
     SimpleSettingsNvgpuOverlay \
     TvSettingsNvgpuOverlay
 
+# The dEQP level the product passes; a device sets it empty until a dEQP run shows
+# which level holds (CDD 7.1.4.1/C-2-5)
+TARGET_TEGRA_DEQP_LEVEL ?= 2026-03-01
 ifeq ($(TARGET_GRAPHICS),mesa)
+ifneq ($(TARGET_TEGRA_DEQP_LEVEL),)
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.software.opengles.deqp.level-2026-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml
+    frameworks/native/data/etc/android.software.opengles.deqp.level-$(TARGET_TEGRA_DEQP_LEVEL).xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level.xml
+endif
 endif
 endif
 
