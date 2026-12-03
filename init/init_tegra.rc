@@ -5,7 +5,7 @@ service vendor.init_tegra /vendor/bin/init_tegra
     disabled
 
 on post-fs
-    start vendor.init_tegra
+    exec_start vendor.init_tegra
 
 on property:ro.vendor.lineage.tegra.first_api_level=*
     setprop ro.product.first_api_level ${ro.vendor.lineage.tegra.first_api_level}
@@ -27,3 +27,8 @@ on property:ro.vendor.lineage.tegra.oem_key1=*
 
 on property:ro.vendor.lineage.tegra.secureos=*
     setprop ro.boot.secureos ${ro.vendor.lineage.tegra.secureos}
+
+# At early-boot, before boot's class_start hal: a plain property trigger would be
+# queued behind the whole late-init chain and run after the audio HAL has started.
+on early-boot && property:ro.vendor.lineage.tegra.sku=*
+    setprop ro.boot.product.vendor.sku ${ro.vendor.lineage.tegra.sku}
