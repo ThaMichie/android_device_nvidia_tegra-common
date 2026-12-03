@@ -24,8 +24,6 @@ on init
     mkdir /mnt/vendor/factory 0755 root system
 
 on fs
-# mount console ramooops
-   mount pstore pstore /sys/fs/pstore
 
 on post-fs-data
     chown system system /mnt/vendor/wifi_config
